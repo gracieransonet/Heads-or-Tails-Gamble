@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+        <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+
+        <link href="heads-tails.css" rel="stylesheet"/>
+
+        <title>
+            Heads or Tails Game
+        </title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Cabin:ital,wght@0,400..700;1,400..700&family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    </head>
+    <body>
+
+        <div class="game">
+            <div class="gamble-section">
+                <p class="instructions">Gamble Here</p>
+                <p class="coin-amnt">You have <span>10</span> coins!</p>
+                <div class="gamble-container">
+                    <input placeholder="Amount" class="js-gamble-input" 
+                    onkeydown="
+                        handleKeyType(event);
+                    ">
+                    <button class="js-confirm-bttn" onclick="
+                        confirmGamble();
+                    ">Confirm</button>
+                </div>
+                <p class="select">Select Your Guess</p>
+            </div>
+            
+            <button class="heads-bttn" onclick="
+                flip('heads');
+            ">
+                Heads
+            </button>
+
+            <p class="or">
+                or
+            </p>
+
+            <button class="tails-bttn" onclick="
+                flip('tails');
+            ">
+                Tails
+            </button>
+
+            <button class="clear-bttn" onclick="
+                score.Correct = 0;
+                score.Wrong = 0;
+                document.querySelector('.js-score').innerHTML = `Correct: ${score.Correct} Wrong: ${score.Wrong}`;
+
+                coins = 10;
+                document.querySelector('.coin-amnt').innerHTML = `You have ${coins} coins!`;
+            ">
+                Clear Score
+            </button>
+
+            <p class="js-score">Correct: 0 Wrong: 0</p>
+        </div>
+        
+
+        <script src="heads-or-tails.js"></script>
+
+    </body>
+</html>
